@@ -1,0 +1,161 @@
+server/services/dbService.ts(2320,23): error TS1005: ';' expected.
+server/services/dbService.ts(2339,3): error TS1128: Declaration or statement expected.
+server/services/dbService.ts(2339,4): error TS1128: Declaration or statement expected.
+server/services/dbService.ts(2341,3): error TS1434: Unexpected keyword or identifier.
+server/services/dbService.ts(2341,32): error TS1005: ',' expected.
+server/services/dbService.ts(2342,26): error TS1005: ',' expected.
+server/services/dbService.ts(2343,24): error TS1005: ',' expected.
+server/services/dbService.ts(2344,17): error TS1005: ',' expected.
+server/services/dbService.ts(2345,18): error TS1005: ',' expected.
+server/services/dbService.ts(2346,20): error TS1005: ',' expected.
+server/services/dbService.ts(2347,22): error TS1005: ',' expected.
+server/services/dbService.ts(2348,21): error TS1005: ',' expected.
+server/services/dbService.ts(2349,23): error TS1005: ',' expected.
+server/services/dbService.ts(2350,39): error TS1005: ',' expected.
+server/services/dbService.ts(2351,44): error TS1005: ',' expected.
+server/services/dbService.ts(2352,28): error TS1005: ',' expected.
+server/services/dbService.ts(2353,6): error TS1005: ';' expected.
+server/services/dbService.ts(2458,4): error TS1128: Declaration or statement expected.
+server/services/dbService.ts(2460,3): error TS1434: Unexpected keyword or identifier.
+server/services/dbService.ts(2460,55): error TS1005: ',' expected.
+server/services/dbService.ts(2460,79): error TS1005: ',' expected.
+server/services/dbService.ts(2460,89): error TS1005: ';' expected.
+server/services/dbService.ts(2489,4): error TS1128: Declaration or statement expected.
+server/services/dbService.ts(2491,3): error TS1434: Unexpected keyword or identifier.
+server/services/dbService.ts(2492,19): error TS1005: ',' expected.
+server/services/dbService.ts(2493,12): error TS1005: ',' expected.
+server/services/dbService.ts(2494,22): error TS1005: ',' expected.
+server/services/dbService.ts(2495,26): error TS1005: ',' expected.
+server/services/dbService.ts(2496,21): error TS1005: ',' expected.
+server/services/dbService.ts(2497,23): error TS1005: ',' expected.
+server/services/dbService.ts(2498,62): error TS1005: ',' expected.
+server/services/dbService.ts(2500,5): error TS1005: ';' expected.
+server/services/dbService.ts(2552,4): error TS1128: Declaration or statement expected.
+server/services/dbService.ts(2557,3): error TS1434: Unexpected keyword or identifier.
+server/services/dbService.ts(2557,36): error TS1005: ',' expected.
+server/services/dbService.ts(2557,52): error TS1005: ',' expected.
+server/services/dbService.ts(2557,68): error TS1109: Expression expected.
+server/services/dbService.ts(2557,78): error TS1005: ';' expected.
+server/services/dbService.ts(2583,4): error TS1128: Declaration or statement expected.
+server/services/dbService.ts(2588,3): error TS1434: Unexpected keyword or identifier.
+server/services/dbService.ts(2588,46): error TS1005: ';' expected.
+server/services/dbService.ts(2622,4): error TS1128: Declaration or statement expected.
+server/services/dbService.ts(2624,3): error TS1434: Unexpected keyword or identifier.
+server/services/dbService.ts(2624,31): error TS1005: ',' expected.
+server/services/dbService.ts(2624,48): error TS1109: Expression expected.
+server/services/dbService.ts(2624,58): error TS1005: ';' expected.
+server/services/dbService.ts(2660,4): error TS1128: Declaration or statement expected.
+server/services/dbService.ts(2662,3): error TS1434: Unexpected keyword or identifier.
+server/services/dbService.ts(2662,53): error TS1005: ',' expected.
+server/services/dbService.ts(2662,63): error TS1005: ';' expected.
+server/services/dbService.ts(2670,4): error TS1128: Declaration or statement expected.
+server/services/dbService.ts(2672,3): error TS1434: Unexpected keyword or identifier.
+server/services/dbService.ts(2673,19): error TS1005: ',' expected.
+server/services/dbService.ts(2674,11): error TS1005: ',' expected.
+server/services/dbService.ts(2675,13): error TS1109: Expression expected.
+server/services/dbService.ts(2676,23): error TS1005: ',' expected.
+server/services/dbService.ts(2677,24): error TS1005: ',' expected.
+server/services/dbService.ts(2678,25): error TS1005: ',' expected.
+server/services/dbService.ts(2679,21): error TS1005: ',' expected.
+server/services/dbService.ts(2680,26): error TS1005: ',' expected.
+server/services/dbService.ts(2681,28): error TS1005: ',' expected.
+server/services/dbService.ts(2682,24): error TS1005: ',' expected.
+server/services/dbService.ts(2684,5): error TS1005: ';' expected.
+server/services/dbService.ts(2760,4): error TS1128: Declaration or statement expected.
+server/services/dbService.ts(2767,3): error TS1434: Unexpected keyword or identifier.
+server/services/dbService.ts(2768,19): error TS1005: ',' expected.
+server/services/dbService.ts(2769,12): error TS1005: ',' expected.
+server/services/dbService.ts(2770,9): error TS1005: ',' expected.
+server/services/dbService.ts(2771,76): error TS1005: ',' expected.
+server/services/dbService.ts(2772,26): error TS1005: ',' expected.
+server/services/dbService.ts(2773,24): error TS1005: ',' expected.
+server/services/dbService.ts(2774,27): error TS1005: ',' expected.
+server/services/dbService.ts(2775,25): error TS1005: ',' expected.
+server/services/dbService.ts(2776,32): error TS1005: ',' expected.
+server/services/dbService.ts(2777,29): error TS1005: ',' expected.
+server/services/dbService.ts(2778,35): error TS1005: ',' expected.
+server/services/dbService.ts(2779,31): error TS1005: ',' expected.
+server/services/dbService.ts(2780,54): error TS1005: ',' expected.
+server/services/dbService.ts(2781,35): error TS1005: ',' expected.
+server/services/dbService.ts(2783,5): error TS1005: ';' expected.
+server/services/dbService.ts(2896,4): error TS1128: Declaration or statement expected.
+server/services/dbService.ts(2898,3): error TS1434: Unexpected keyword or identifier.
+server/services/dbService.ts(2898,39): error TS1005: ',' expected.
+server/services/dbService.ts(2898,49): error TS1005: ';' expected.
+server/services/dbService.ts(2919,4): error TS1128: Declaration or statement expected.
+server/services/dbService.ts(2921,36): error TS1005: ',' expected.
+server/services/dbService.ts(2921,42): error TS1011: An element access expression should take an argument.
+server/services/dbService.ts(2921,45): error TS1005: ';' expected.
+server/services/dbService.ts(2952,4): error TS1128: Declaration or statement expected.
+server/services/dbService.ts(2954,3): error TS1434: Unexpected keyword or identifier.
+server/services/dbService.ts(2955,7): error TS1005: ',' expected.
+server/services/dbService.ts(2956,11): error TS1005: ',' expected.
+server/services/dbService.ts(2957,25): error TS1005: ',' expected.
+server/services/dbService.ts(2958,25): error TS1005: ',' expected.
+server/services/dbService.ts(2959,32): error TS1005: ',' expected.
+server/services/dbService.ts(2960,30): error TS1005: ',' expected.
+server/services/dbService.ts(2961,29): error TS1005: ',' expected.
+server/services/dbService.ts(2962,25): error TS1005: ',' expected.
+server/services/dbService.ts(2964,5): error TS1005: ';' expected.
+server/services/dbService.ts(3007,4): error TS1128: Declaration or statement expected.
+server/services/dbService.ts(3009,3): error TS1434: Unexpected keyword or identifier.
+server/services/dbService.ts(3009,30): error TS1005: ',' expected.
+server/services/dbService.ts(3009,40): error TS1005: ';' expected.
+server/services/dbService.ts(3025,4): error TS1128: Declaration or statement expected.
+server/services/dbService.ts(3027,31): error TS1005: ',' expected.
+server/services/dbService.ts(3027,37): error TS1011: An element access expression should take an argument.
+server/services/dbService.ts(3027,40): error TS1005: ';' expected.
+server/services/dbService.ts(3065,4): error TS1128: Declaration or statement expected.
+server/services/dbService.ts(3067,3): error TS1434: Unexpected keyword or identifier.
+server/services/dbService.ts(3067,32): error TS1005: ',' expected.
+server/services/dbService.ts(3067,49): error TS1109: Expression expected.
+server/services/dbService.ts(3067,59): error TS1005: ';' expected.
+server/services/dbService.ts(3097,4): error TS1128: Declaration or statement expected.
+server/services/dbService.ts(3099,3): error TS1434: Unexpected keyword or identifier.
+server/services/dbService.ts(3099,37): error TS1005: ',' expected.
+server/services/dbService.ts(3099,60): error TS1005: ',' expected.
+server/services/dbService.ts(3099,70): error TS1005: ';' expected.
+server/services/dbService.ts(3111,4): error TS1128: Declaration or statement expected.
+server/services/dbService.ts(3113,3): error TS1434: Unexpected keyword or identifier.
+server/services/dbService.ts(3114,18): error TS1005: ',' expected.
+server/services/dbService.ts(3115,12): error TS1109: Expression expected.
+server/services/dbService.ts(3116,27): error TS1005: ',' expected.
+server/services/dbService.ts(3117,22): error TS1005: ',' expected.
+server/services/dbService.ts(3118,20): error TS1005: ',' expected.
+server/services/dbService.ts(3119,24): error TS1005: ',' expected.
+server/services/dbService.ts(3120,21): error TS1005: ',' expected.
+server/services/dbService.ts(3121,22): error TS1005: ',' expected.
+server/services/dbService.ts(3123,5): error TS1005: ';' expected.
+server/services/dbService.ts(3170,4): error TS1128: Declaration or statement expected.
+server/services/dbService.ts(3172,3): error TS1434: Unexpected keyword or identifier.
+server/services/dbService.ts(3172,38): error TS1005: ',' expected.
+server/services/dbService.ts(3172,61): error TS1005: ',' expected.
+server/services/dbService.ts(3172,71): error TS1005: ';' expected.
+server/services/dbService.ts(3197,4): error TS1128: Declaration or statement expected.
+server/services/dbService.ts(3199,3): error TS1434: Unexpected keyword or identifier.
+server/services/dbService.ts(3199,40): error TS1005: ',' expected.
+server/services/dbService.ts(3199,50): error TS1005: ';' expected.
+server/services/dbService.ts(3226,4): error TS1128: Declaration or statement expected.
+server/services/dbService.ts(3229,3): error TS1434: Unexpected keyword or identifier.
+server/services/dbService.ts(3229,30): error TS1005: ',' expected.
+server/services/dbService.ts(3229,48): error TS1005: ',' expected.
+server/services/dbService.ts(3229,65): error TS1005: ',' expected.
+server/services/dbService.ts(3229,83): error TS1005: ',' expected.
+server/services/dbService.ts(3229,105): error TS1005: ';' expected.
+server/services/dbService.ts(3287,4): error TS1128: Declaration or statement expected.
+server/services/dbService.ts(3290,3): error TS1434: Unexpected keyword or identifier.
+server/services/dbService.ts(3290,34): error TS1005: ',' expected.
+server/services/dbService.ts(3290,44): error TS1005: ';' expected.
+server/services/dbService.ts(3300,4): error TS1128: Declaration or statement expected.
+server/services/dbService.ts(3302,3): error TS1434: Unexpected keyword or identifier.
+server/services/dbService.ts(3302,34): error TS1005: ',' expected.
+server/services/dbService.ts(3303,19): error TS1005: ',' expected.
+server/services/dbService.ts(3304,21): error TS1005: ',' expected.
+server/services/dbService.ts(3305,27): error TS1005: ',' expected.
+server/services/dbService.ts(3306,27): error TS1005: ',' expected.
+server/services/dbService.ts(3307,26): error TS1005: ',' expected.
+server/services/dbService.ts(3308,6): error TS1005: ';' expected.
+server/services/dbService.ts(3352,4): error TS1128: Declaration or statement expected.
+server/services/dbService.ts(3354,26): error TS1005: ';' expected.
+server/services/dbService.ts(3356,4): error TS1128: Declaration or statement expected.
+server/services/dbService.ts(3357,1): error TS1128: Declaration or statement expected.
