@@ -92,8 +92,9 @@ jobs:
 
       - name: Validate Prisma schema
         env:
-          # Syntactically valid placeholder only; prisma validate does not connect to a database.
+          # Syntactically valid placeholders; prisma validate does not connect to a database.
           DATABASE_URL: postgresql://ci:ci@localhost:5432/notifyx?schema=public
+          DIRECT_URL: postgresql://ci:ci@localhost:5432/notifyx?schema=public
         run: npx prisma validate
 
       - name: Generate Prisma client
