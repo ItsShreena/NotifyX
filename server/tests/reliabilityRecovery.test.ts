@@ -15,6 +15,8 @@ import { isDatabaseConnected } from '../db/prisma.ts';
 import { checkRedisHealth } from '../queue/redisClient.ts';
 
 import { userStore } from '../db/userStore.ts';
+import { preferenceService } from '../services/preferenceService.ts';
+import { aiService } from '../services/aiService.ts';
 
 async function runReliabilityTests() {
   console.log('\n======================================================');
@@ -72,33 +74,59 @@ async function runReliabilityTests() {
 
   // TEST 3: Recovery of pending/interrupted notifications persisted in PostgreSQL
   await test('3. recoverPendingNotifications retrieves pending notifications from DB and enqueues them', async () => {
-    // Create a pending notification directly in the DB without enqueuing
-    const notif = await dbService.createNotification({
-      applicationId: testApp.id,
-      recipientId: 'user_restart_test',
-      title: 'Payment Crash Recovery Test Notification',
-message: 'This payment notification was in pending state during crash recovery',
-type: 'payments',
-      priority: 'high',
-      channel: 'email',
-      initialStatus: 'pending',
+    // Isolate AI classification and enable email for the test user's 'system' category
+    // so recovery exercises actual delivery without changing default production preferences.
+    await preferenceService.updateCategoryPreference(testUserId, 'system', {
+      inAppEnabled: true,
+      emailEnabled: true,
+      pushEnabled: false,
     });
+    aiService.setMockHandler(async () => ({
+      category: 'SYSTEM',
+      priority: 'high',
+      summary: 'Crash recovery test notification.',
+      shouldGroup: false,
+    }));
 
-    assert.strictEqual(notif.status, 'pending', 'Created notification starts as pending in DB');
+    try {
+      // Create a pending notification directly in the DB without enqueuing
+      const notif = await dbService.createNotification({
+        applicationId: testApp.id,
+        recipientId: 'user_restart_test',
+        title: 'Crash Recovery Test Notification',
+        message: 'This notification was in pending state during crash',
+        type: 'transactional',
+        priority: 'high',
+        channel: 'email',
+        initialStatus: 'pending',
+      });
 
-    // Run recovery
-    const recovered = await recoverPendingNotifications(50);
-    assert(recovered >= 1, `Expected at least 1 recovered notification, got ${recovered}`);
+      assert.strictEqual(notif.status, 'pending', 'Created notification starts as pending in DB');
 
-    // Wait 200ms for embedded worker processing
-    await new Promise((r) => setTimeout(r, 200));
+      // Run recovery
+      const recovered = await recoverPendingNotifications(50);
+      assert(recovered >= 1, `Expected at least 1 recovered notification, got ${recovered}`);
 
-    const updated = await dbService.getNotificationById(notif.id);
-    assert(updated, 'Notification still exists in database');
-    assert(
-      updated.status === 'delivered' || updated.status === 'retrying' || updated.status === 'pending',
-      `Notification status updated after recovery (actual: ${updated?.status})`
-    );
+      // Wait for embedded worker processing before restoring test-user preferences
+      let updated = await dbService.getNotificationById(notif.id);
+      for (let i = 0; i < 40 && updated?.status === 'pending'; i++) {
+        await new Promise((r) => setTimeout(r, 50));
+        updated = await dbService.getNotificationById(notif.id);
+      }
+
+      assert(updated, 'Notification still exists in database');
+      assert(
+        updated.status === 'delivered' || updated.status === 'retrying' || updated.status === 'pending',
+        `Notification status updated after recovery (actual: ${updated?.status})`
+      );
+    } finally {
+      aiService.setMockHandler(undefined);
+      await preferenceService.updateCategoryPreference(testUserId, 'system', {
+        inAppEnabled: true,
+        emailEnabled: false,
+        pushEnabled: false,
+      });
+    }
   });
 
   // TEST 4: Channel-level Idempotency: Prevent duplicate delivery on retry
