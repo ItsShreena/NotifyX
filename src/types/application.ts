@@ -1,6 +1,6 @@
 export type Environment = 'production' | 'staging' | 'development';
 
-export type DeliveryChannel = 'in_app' | 'email' | 'push' | 'multi_channel';
+export type DeliveryChannel = 'in_app' | 'email' | 'push' | 'sms' | 'webhook' | 'multi_channel';
 
 export interface Application {
   id: string;

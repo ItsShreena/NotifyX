@@ -147,7 +147,8 @@ export async function isDatabaseConnected(
     return ongoingCheck;
   }
 
-  const check = (async (): Promise<boolean> => {
+  let check!: Promise<boolean>;
+  check = (async (): Promise<boolean> => {
     let timeoutId: ReturnType<typeof setTimeout> | undefined;
 
     try {
