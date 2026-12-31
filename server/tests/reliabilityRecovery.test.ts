@@ -1,3 +1,4 @@
+
 import assert from 'node:assert';
 import { dbService } from '../services/dbService.ts';
 import {
@@ -13,7 +14,6 @@ import { isWorkerActive, startNotificationWorker } from '../queue/notificationWo
 import { deliveryService } from '../services/deliveryService.ts';
 import { isDatabaseConnected } from '../db/prisma.ts';
 import { checkRedisHealth } from '../queue/redisClient.ts';
-
 import { userStore } from '../db/userStore.ts';
 import { preferenceService } from '../services/preferenceService.ts';
 import { aiService } from '../services/aiService.ts';
@@ -44,13 +44,14 @@ async function runReliabilityTests() {
     email: testEmail,
     passwordHash: 'dummy_hash_for_testing',
   });
+
   const testUserId = userAccount.id;
+
   const { application: testApp } = await dbService.createApplication({
     userId: testUserId,
     name: `Reliability Test App ${Date.now()}`,
     environment: 'production',
   });
-
 
   // TEST 1: Queue Engine Detection & Runtime Active Engine
   await test('1. Active queue engine accurately detects Redis availability and returns runtime engine', async () => {
@@ -62,6 +63,7 @@ async function runReliabilityTests() {
     } else {
       assert.strictEqual(engine, 'EmbeddedQueue (In-Memory)', 'EmbeddedQueue active when Redis offline');
     }
+
     assert(engine.length > 0, 'Active engine string returned');
   });
 
@@ -74,13 +76,12 @@ async function runReliabilityTests() {
 
   // TEST 3: Recovery of pending/interrupted notifications persisted in PostgreSQL
   await test('3. recoverPendingNotifications retrieves pending notifications from DB and enqueues them', async () => {
-    // Isolate AI classification and enable email for the test user's 'system' category
-    // so recovery exercises actual delivery without changing default production preferences.
     await preferenceService.updateCategoryPreference(testUserId, 'system', {
-      inAppEnabled: true,
-      emailEnabled: true,
-      pushEnabled: false,
-    });
+  inAppEnabled: true,
+  emailEnabled: true,
+  pushEnabled: false,
+});
+
     aiService.setMockHandler(async () => ({
       category: 'SYSTEM',
       priority: 'high',
@@ -89,7 +90,7 @@ async function runReliabilityTests() {
     }));
 
     try {
-      // Create a pending notification directly in the DB without enqueuing
+      // Create one pending notification directly in the DB
       const notif = await dbService.createNotification({
         applicationId: testApp.id,
         recipientId: 'user_restart_test',
@@ -101,26 +102,48 @@ async function runReliabilityTests() {
         initialStatus: 'pending',
       });
 
-      assert.strictEqual(notif.status, 'pending', 'Created notification starts as pending in DB');
+      // Verify notification belongs to the test application owner
+      const loadedNotif = await dbService.getNotificationById(notif.id);
+
+      assert.strictEqual(
+        loadedNotif?.application?.userId,
+        testUserId,
+        'Notification must retain its application owner'
+      );
+
+      assert.strictEqual(
+        notif.status,
+        'pending',
+        'Created notification starts as pending in DB'
+      );
 
       // Run recovery
       const recovered = await recoverPendingNotifications(50);
-      assert(recovered >= 1, `Expected at least 1 recovered notification, got ${recovered}`);
 
-      // Wait for embedded worker processing before restoring test-user preferences
+      assert(
+        recovered >= 1,
+        `Expected at least 1 recovered notification, got ${recovered}`
+      );
+
+      // Wait for embedded worker processing
       let updated = await dbService.getNotificationById(notif.id);
+
       for (let i = 0; i < 40 && updated?.status === 'pending'; i++) {
         await new Promise((r) => setTimeout(r, 50));
         updated = await dbService.getNotificationById(notif.id);
       }
 
       assert(updated, 'Notification still exists in database');
+
       assert(
-        updated.status === 'delivered' || updated.status === 'retrying' || updated.status === 'pending',
+        updated.status === 'delivered' ||
+        updated.status === 'retrying' ||
+        updated.status === 'pending',
         `Notification status updated after recovery (actual: ${updated?.status})`
       );
     } finally {
       aiService.setMockHandler(undefined);
+
       await preferenceService.updateCategoryPreference(testUserId, 'system', {
         inAppEnabled: true,
         emailEnabled: false,
@@ -167,8 +190,14 @@ async function runReliabilityTests() {
 
     // in_app should NOT be re-sent; it must be marked as existing delivery
     const inAppResult = summary.results.find((r) => r.channel === 'in_app');
+
     assert(inAppResult, 'in_app result exists in delivery summary');
-    assert.strictEqual(inAppResult?.provider, 'NotifyX-ExistingDelivery', 'in_app skipped duplicate delivery');
+
+    assert.strictEqual(
+      inAppResult?.provider,
+      'NotifyX-ExistingDelivery',
+      'in_app skipped duplicate delivery'
+    );
   });
 
   // TEST 5: Retry exhaustion, Dead-Letter recording, and failure visibility
@@ -192,22 +221,37 @@ async function runReliabilityTests() {
       channel: 'in_app',
     });
 
-    // Wait for the 3 retry attempts with exponential backoff (up to 8s)
+    // Wait for the 3 retry attempts with exponential backoff
     console.log('⏳ Waiting for dead-letter retry exhaustion cycle...');
+
     let finalNotif;
+
     for (let i = 0; i < 16; i++) {
       await new Promise((r) => setTimeout(r, 500));
       finalNotif = await dbService.getNotificationById(notif.id);
+
       if (finalNotif && finalNotif.status === 'failed') {
         break;
       }
     }
 
     assert(finalNotif, 'Notification exists');
-    assert.strictEqual(finalNotif.status, 'failed', `Expected status 'failed' after exhaustion, got '${finalNotif.status}'`);
-    assert(finalNotif.attemptCount >= 3, `Expected at least 3 attempts recorded, got ${finalNotif.attemptCount}`);
+
+    assert.strictEqual(
+      finalNotif.status,
+      'failed',
+      `Expected status 'failed' after exhaustion, got '${finalNotif.status}'`
+    );
+
     assert(
-      finalNotif.retryHistory && Array.isArray(finalNotif.retryHistory) && finalNotif.retryHistory.length >= 3,
+      finalNotif.attemptCount >= 3,
+      `Expected at least 3 attempts recorded, got ${finalNotif.attemptCount}`
+    );
+
+    assert(
+      finalNotif.retryHistory &&
+      Array.isArray(finalNotif.retryHistory) &&
+      finalNotif.retryHistory.length >= 3,
       'Retry history timeline records all failed attempts'
     );
   });
@@ -230,14 +274,25 @@ async function runReliabilityTests() {
     await dbService.updateNotificationStatus(failedNotif.id, 'failed');
 
     const before = await dbService.getNotificationById(failedNotif.id);
-    assert.strictEqual(before?.status, 'failed', 'Notification is in failed status');
 
-    // Call retrySpecificJob (which will find it in DB even if not in memory queue)
+    assert.strictEqual(
+      before?.status,
+      'failed',
+      'Notification is in failed status'
+    );
+
+    // Call retrySpecificJob
     const success = await retrySpecificJob(failedNotif.id, testUserId);
-    assert.strictEqual(success, true, 'retrySpecificJob returns true on successful re-enqueue');
+
+    assert.strictEqual(
+      success,
+      true,
+      'retrySpecificJob returns true on successful re-enqueue'
+    );
 
     // Verify status was updated to retrying
     const after = await dbService.getNotificationById(failedNotif.id);
+
     assert(
       after?.status === 'retrying' || after?.status === 'delivered',
       `Notification status should be retrying or delivered, got '${after?.status}'`
@@ -256,12 +311,18 @@ async function runReliabilityTests() {
       channel: 'in_app',
       initialStatus: 'pending',
     });
+
     await dbService.updateNotificationStatus(failed1.id, 'failed');
 
     const count = await retryAllFailedJobs(testUserId);
-    assert(count >= 1, `Expected at least 1 failed job retried, got ${count}`);
+
+    assert(
+      count >= 1,
+      `Expected at least 1 failed job retried, got ${count}`
+    );
 
     const reloaded = await dbService.getNotificationById(failed1.id);
+
     assert(
       reloaded?.status === 'retrying' || reloaded?.status === 'delivered',
       `Notification status updated after batch retry (got ${reloaded?.status})`
@@ -277,18 +338,23 @@ async function runReliabilityTests() {
     ]);
 
     const workerOk = isWorkerActive();
+
     assert(typeof dbHealthy === 'boolean', 'Database health is boolean');
     assert(typeof redisHealth.connected === 'boolean', 'Redis health is boolean');
+
     assert(
-      queueEngine === 'BullMQ (Redis)' || queueEngine === 'EmbeddedQueue (In-Memory)',
+      queueEngine === 'BullMQ (Redis)' ||
+      queueEngine === 'EmbeddedQueue (In-Memory)',
       `Valid queue engine string (got ${queueEngine})`
     );
+
     assert.strictEqual(workerOk, true, 'Worker is active');
   });
 
   // TEST 9: Queue Metrics Consistency
   await test('9. Queue metrics return accurate counts across job states', async () => {
     const metrics = await getQueueMetrics();
+
     assert(typeof metrics.pending === 'number', 'pending is number');
     assert(typeof metrics.processing === 'number', 'processing is number');
     assert(typeof metrics.delivered === 'number', 'delivered is number');
@@ -303,6 +369,7 @@ async function runReliabilityTests() {
   if (failed > 0) {
     process.exit(1);
   }
+
   process.exit(0);
 }
 

@@ -48,6 +48,7 @@ export async function processNotificationJob(
 
   // STAGE 2.5: AI Notification Intelligence Analysis
   let currentNotification = notification;
+
   if (!notification.aiProcessed) {
     console.log(`🤖 [JobProcessor] Performing AI Notification Intelligence for notification ${notificationId}`);
     try {
@@ -135,7 +136,7 @@ export async function processNotificationJob(
     type: category,
     applicationId: currentNotification.applicationId,
     applicationName: currentNotification.application?.name,
-    appOwnerUserId: currentNotification.application?.userId,
+    appOwnerUserId: notification.application?.userId,
     metadata: (currentNotification.metadata as any) || undefined,
     actionUrl: currentNotification.actionUrl,
     aiProcessed: currentNotification.aiProcessed,
